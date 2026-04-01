@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeMaster Academy | Learn Day Trading & Options</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .neon-text { text-shadow: 0 0 10px rgba(34, 197, 94, 0.5); }
+        .accent-gradient { background: linear-gradient(135deg, #22c55e 0%, #3b82f6 100%); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1e293b; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        .module-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .module-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px -10px rgba(34, 197, 94, 0.3); }
+        #chart-container canvas { width: 100% !important; height: 200px !important; }
+    </style>
+</head>
+<body class="custom-scrollbar">
+
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 accent-gradient rounded-lg flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-white">TradeMaster <span class="text-green-400">Academy</span></span>
+                </div>
+                <div class="hidden lg:flex space-x-6 text-sm font-medium text-gray-300">
+                    <a href="#home" class="hover:text-green-400 transition">Home</a>
+                    <a href="#day-trading" class="hover:text-green-400 transition">Day Trading</a>
+                    <a href="#stock-options" class="hover:text-green-400 transition">Options</a>
+                    <a href="#glossary" class="hover:text-green-400 transition">Glossary</a>
+                    <a href="#course" class="hover:text-green-400 transition">Course</a>
+                    <a href="#ai-future" class="hover:text-green-400 transition">AI Future</a>
+                    <a href="#education" class="hover:text-green-400 transition">Degrees</a>
+                    <a href="#quiz" class="hover:text-green-400 transition">Quiz</a>
+                </div>
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-gray-300 hover:text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-b border-white/10 p-4 space-y-4">
+            <a href="#day-trading" class="block text-gray-300">Day Trading</a>
+            <a href="#stock-options" class="block text-gray-300">Options</a>
+            <a href="#glossary" class="block text-gray-300">Glossary</a>
+            <a href="#course" class="block text-gray-300">Course</a>
+            <a href="#quiz" class="block text-gray-300">Quiz</a>
+        </div>
+    </nav>
+
+    <div class="fixed left-6 top-1/2 -translate-y-1/2 hidden xl:block z-40">
+        <div class="glass p-4 rounded-2xl w-48">
+            <h4 class="text-xs font-bold text-gray-400 uppercase mb-4 tracking-widest">Your Journey</h4>
+            <ul class="space-y-4 text-sm" id="progress-list">
+                <li class="flex items-center gap-2 text-green-400"><i class="fas fa-check-circle"></i> Introduction</li>
+                <li class="flex items-center gap-2 text-gray-500"><i class="far fa-circle"></i> Day Trading</li>
+                <li class="flex items-center gap-2 text-gray-500"><i class="far fa-circle"></i> Stock Options</li>
+                <li class="flex items-center gap-2 text-gray-500"><i class="far fa-circle"></i> AI Future</li>
+                <li class="flex items-center gap-2 text-gray-500"><i class="far fa-circle"></i> Final Quiz</li>
+            </ul>
+        </div>
+    </div>
+
+    <section id="home" class="min-h-screen flex items-center pt-20 px-4">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 animate-fade-in">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-bold">
+                    NEW FOR 2026: AI TRADING MODULES
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-bold leading-tight">Master <span class="text-transparent bg-clip-text accent-gradient">Day Trading</span> & Options</h1>
+                <p class="text-lg text-gray-400 leading-relaxed max-w-xl">
+                    From zero to pro: Master market terminology, advanced strategies, risk management, and understand how AI is reshaping the trading landscape in 2026.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#course" class="px-8 py-4 accent-gradient rounded-xl font-bold hover:scale-105 transition shadow-lg shadow-green-500/20">Start Learning Free</a>
+                    <a href="#quiz" class="px-8 py-4 bg-slate-800 border border-white/10 rounded-xl font-bold hover:bg-slate-700 transition">Take the Quiz</a>
+                </div>
+            </div>
+            <div class="relative hidden lg:block">
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-green-500/10 rounded-full blur-3xl"></div>
+                <div class="glass rounded-3xl p-6 border-white/10 relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold">Market Overview</h3>
+                            <p class="text-xs text-gray-400">Live Simulation • 2026</p>
+                        </div>
+                        <span class="text-green-400 font-mono text-sm">+2.45% ▲</span>
+                    </div>
+                    <canvas id="heroChart" class="w-full h-64"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="day-trading" class="py-24 px-4 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Day Trading Mastery</h2>
+                <p class="text-gray-400">The art of entering and exiting positions within the same trading day.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass p-8 rounded-2xl">
+                    <i class="fas fa-bolt text-3xl text-yellow-400 mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">What it is</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Day trading is the practice of buying and selling financial instruments within the same day. Traders capitalize on small price movements using high leverage and short-term strategies. 
+                        <strong>No positions are held overnight</strong> to avoid "gap risk."
+                    </p>
+                </div>
+                <div class="glass p-8 rounded-2xl border-green-500/30">
+                    <i class="fas fa-chess text-3xl text-green-400 mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">Core Strategies</h3>
+                    <ul class="text-sm text-gray-400 space-y-3">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i> <strong>Scalping:</strong> Hundreds of small trades for tiny profits.</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i> <strong>Momentum:</strong> Riding the "wave" of a strong price move.</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-green-500 mt-1"></i> <strong>Breakout:</strong> Trading when price moves past defined levels.</li>
+                    </ul>
+                </div>
+                <div class="glass p-8 rounded-2xl">
+                    <i class="fas fa-shield-alt text-3xl text-blue-400 mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">Risk Management</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                        The #1 reason traders fail is poor risk management. Always use the 1% Rule: Never risk more than 1% of your total capital on a single trade.
+                    </p>
+                    <div class="bg-slate-800 p-3 rounded-lg text-xs font-mono">
+                        Max Loss = (Portfolio * 0.01)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stock-options" class="py-24 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6">Understanding Stock Options</h2>
+                    <p class="text-gray-400 mb-8">Options are contracts that give you the right, but not the obligation, to buy or sell an asset at a set price.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4 p-4 rounded-xl bg-green-500/5 border border-green-500/20">
+                            <div class="w-12 h-12 rounded-lg bg-green-500 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-arrow-up text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Calls: The Bullish Bet</h4>
+                                <p class="text-sm text-gray-400">Profit when the stock price goes up. You have the right to buy at the Strike Price.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 p-4 rounded-xl bg-red-500/5 border border-red-500/20">
+                            <div class="w-12 h-12 rounded-lg bg-red-500 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-arrow-down text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Puts: The Bearish Bet</h4>
+                                <p class="text-sm text-gray-400">Profit when the stock price goes down. You have the right to sell at the Strike Price.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-800 rounded-xl">
+                            <span class="text-xs text-blue-400 font-bold">The Greeks: Delta</span>
+                            <p class="text-xs text-gray-400">Sensitivity to stock price.</p>
+                        </div>
+                        <div class="p-4 bg-slate-800 rounded-xl">
+                            <span class="text-xs text-orange-400 font-bold">The Greeks: Theta</span>
+                            <p class="text-xs text-gray-400">Time decay (value lost daily).</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-3xl">
+                    <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                        <i class="fas fa-layer-group text-green-400"></i> Popular Strategies
+                    </h3>
+                    <table class="w-full text-left text-sm">
+                        <thead class="text-gray-500 border-b border-white/10">
+                            <tr>
+                                <th class="pb-4">Strategy</th>
+                                <th class="pb-4">Outlook</th>
+                                <th class="pb-4">Risk</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-300">
+                            <tr class="border-b border-white/5">
+                                <td class="py-4">Covered Call</td>
+                                <td class="py-4 text-green-400">Neutral/Bull</td>
+                                <td class="py-4">Low</td>
+                            </tr>
+                            <tr class="border-b border-white/5">
+                                <td class="py-4">Iron Condor</td>
+                                <td class="py-4 text-blue-400">Sideways</td>
+                                <td class="py-4">Limited</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4">Straddle</td>
+                                <td class="py-4 text-purple-400">Volatile</td>
+                                <td class="py-4">Medium</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="glossary" class="py-24 px-4 bg-slate-900/50">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl font-bold mb-8 text-center">Trading Glossary</h2>
+            <div class="relative mb-8">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                <input type="text" id="glossarySearch" placeholder="Search 100+ terms (e.g. FOMO, Margin, Candle)..." 
+                class="w-full bg-slate-800 border border-white/10 rounded-2xl py-4 pl-12 pr-4 focus:outline-none focus:border-green-500 transition">
+            </div>
+            <div id="glossaryGrid" class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 h-96 overflow-y-auto pr-4 custom-scrollbar">
+                </div>
+        </div>
+    </section>
+
+    <section id="course" class="py-24 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center">Step-by-Step Mastery Course</h2>
+            <div id="course-container" class="grid lg:grid-cols-3 gap-8">
+                </div>
+            <div id="module-viewer" class="hidden mt-12 glass p-8 rounded-3xl max-w-4xl mx-auto relative">
+                <button onclick="closeModule()" class="absolute top-4 right-4 text-gray-500 hover:text-white"><i class="fas fa-times"></i></button>
+                <div id="module-content"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ai-future" class="py-24 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(#22c55e 1px, transparent 1px); background-size: 30px 30px;"></div>
+        </div>
+        <div class="max-w-7xl mx-auto relative">
+            <div class="text-center mb-16">
+                <span class="text-blue-400 font-bold tracking-widest text-sm uppercase">2026-2030 Outlook</span>
+                <h2 class="text-4xl font-bold mt-2">AI & The Future of Trading</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold">The Great Shift</h3>
+                    <p class="text-gray-400">By 2026, AI has moved beyond simple algorithms. Large Action Models (LAMs) can now execute complex sentiment analysis and technical signals simultaneously.</p>
+                    <div class="space-y-4">
+                        <div class="bg-red-500/10 border-l-4 border-red-500 p-4">
+                            <h4 class="font-bold text-red-400">Jobs Disappearing</h4>
+                            <p class="text-sm text-gray-300 italic">Entry-level data analysts, manual scalpers, and basic technical pattern spotters.</p>
+                        </div>
+                        <div class="bg-green-500/10 border-l-4 border-green-500 p-4">
+                            <h4 class="font-bold text-green-400">New Opportunities</h4>
+                            <p class="text-sm text-gray-300 italic">AI Strategy Testers, Quantitative Prompt Engineers, and Emotional Intelligence Mentors.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-3xl flex flex-col justify-center">
+                    <h4 class="font-bold mb-4">Current AI Toolset</h4>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-3 bg-slate-800 rounded-lg">
+                            <span>Sentiment AI (Twitter/News)</span>
+                            <span class="text-green-400 text-xs">Standard</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-slate-800 rounded-lg">
+                            <span>Predictive Volatility Modeling</span>
+                            <span class="text-blue-400 text-xs">Advanced</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-slate-800 rounded-lg">
+                            <span>Auto-Hedge Algorithms</span>
+                            <span class="text-purple-400 text-xs">Pro Only</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-24 px-4 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16">Education & Degrees</h2>
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="glass p-8 rounded-3xl">
+                    <h3 class="text-xl font-bold mb-6">Formal vs. Self-Taught</h3>
+                    <div class="space-y-4 overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="text-gray-500 border-b border-white/10">
+                                    <th class="pb-2">Metric</th>
+                                    <th class="pb-2">Degree Route</th>
+                                    <th class="pb-2">Retail (Self)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-300">
+                                <tr class="border-b border-white/5"><td class="py-3">Focus</td><td>Math/Theory</td><td>Execution</td></tr>
+                                <tr class="border-b border-white/5"><td class="py-3">Cost</td><td>$40k - $200k</td><td>$0 - $5k</td></tr>
+                                <tr class="border-b border-white/5"><td class="py-3">Career</td><td>Hedge Funds</td><td>Independence</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="p-6 bg-slate-800 rounded-2xl">
+                        <h4 class="font-bold mb-2">Recommended Degrees</h4>
+                        <p class="text-sm text-gray-400">Quantitative Finance, Computer Science, Economics, Applied Mathematics.</p>
+                    </div>
+                    <div class="p-6 bg-slate-800 rounded-2xl">
+                        <h4 class="font-bold mb-2">Essential Certifications</h4>
+                        <p class="text-sm text-gray-400">CFA (Chartered Financial Analyst), CMT (Chartered Market Technician), Series 7 (for Brokers).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="py-24 px-4">
+        <div class="max-w-3xl mx-auto glass p-8 md:p-12 rounded-3xl">
+            <div id="quiz-intro">
+                <h2 class="text-4xl font-bold mb-4">Trading Readiness Quiz</h2>
+                <p class="text-gray-400 mb-8">Test your knowledge across 15 questions to see if you're ready for the 2026 markets.</p>
+                <button onclick="startQuiz()" class="w-full py-4 accent-gradient rounded-xl font-bold">Start Quiz</button>
+            </div>
+            <div id="quiz-content" class="hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <span id="quiz-progress-text" class="text-xs text-gray-500 uppercase font-bold tracking-widest">Question 1 of 15</span>
+                    <div class="w-32 h-2 bg-slate-800 rounded-full">
+                        <div id="quiz-bar" class="h-full bg-green-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+                <h3 id="quiz-question" class="text-2xl font-bold mb-8"></h3>
+                <div id="quiz-options" class="grid gap-4 mb-8"></div>
+                <div id="quiz-feedback" class="hidden p-4 rounded-xl mb-6 text-sm"></div>
+                <button id="next-btn" class="hidden w-full py-4 bg-slate-800 border border-white/10 rounded-xl font-bold hover:bg-slate-700 transition">Next Question</button>
+            </div>
+            <div id="quiz-result" class="hidden text-center">
+                <div id="score-circle" class="w-32 h-32 rounded-full border-4 border-green-500 flex items-center justify-center text-4xl font-bold mx-auto mb-6">0%</div>
+                <h3 class="text-2xl font-bold mb-2">Quiz Complete!</h3>
+                <p id="score-msg" class="text-gray-400 mb-8"></p>
+                <button onclick="location.reload()" class="w-full py-4 bg-slate-800 border border-white/10 rounded-xl font-bold">Retake Quiz</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/10 bg-slate-900 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 accent-gradient rounded-lg flex items-center justify-center">
+                            <i class="fas fa-chart-line text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold tracking-tight">TradeMaster Academy</span>
+                    </div>
+                    <p class="text-xs font-bold text-red-400 uppercase mb-2">Risk Disclosure</p>
+                    <p class="text-xs text-gray-500 leading-relaxed">
+                        <strong>Trading involves substantial risk of loss and is not suitable for every investor.</strong> The valuation of financial instruments may fluctuate, and as a result, clients may lose more than their original investment. The content provided is for educational purposes only and does not constitute financial advice.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Resources</h4>
+                    <ul class="text-sm text-gray-400 space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Investopedia</a></li>
+                        <li><a href="#" class="hover:text-white transition">SEC Resources</a></li>
+                        <li><a href="#" class="hover:text-white transition">TradingView Charts</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Community</h4>
+                    <ul class="text-sm text-gray-400 space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Discord Group</a></li>
+                        <li><a href="#" class="hover:text-white transition">X (Twitter) Updates</a></li>
+                        <li><a href="#" class="hover:text-white transition">YouTube Tutorials</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center text-xs text-gray-600 border-t border-white/5 pt-8">
+                &copy; 2026 TradeMaster Academy. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // --- UI & Navigation ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- Charts ---
+        const ctx = document.getElementById('heroChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['9:30 AM', '11:00 AM', '12:30 PM', '2:00 PM', '3:30 PM', '4:00 PM'],
+                datasets: [{
+                    label: 'Market Price',
+                    data: [150, 155, 152, 168, 162, 175],
+                    borderColor: '#22c55e',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    pointRadius: 0,
+                    fill: true,
+                    backgroundColor: 'rgba(34, 197, 94, 0.1)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: '#64748b' } },
+                    y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b' } }
+                }
+            }
+        });
+
+        // --- Glossary Data ---
+        const glossaryTerms = [
+            { t: "Ask Price", d: "The lowest price a seller is willing to accept.", e: "If AAPL is quoted as 150.00/150.05, the Ask is 150.05." },
+            { t: "Bid Price", d: "The highest price a buyer is willing to pay.", e: "Using the example above, the Bid is 150.00." },
+            { t: "Bull Market", d: "A market where prices are rising or expected to rise.", e: "The 2024-2025 tech rally was a classic bull market." },
+            { t: "Bear Market", d: "A market where prices are falling.", e: "A 20% drop from recent highs often signals a bear market." },
+            { t: "Candlestick", d: "A type of price chart showing the high, low, open, and close.", e: "A 'Doji' candle indicates indecision." },
+            { t: "Day Trading", d: "Closing all positions before the market close.", e: "Buying TSLA at 10 AM and selling at 3:55 PM." },
+            { t: "EMA", d: "Exponential Moving Average, a trend indicator.", e: "The 9-day EMA is popular for day traders." },
+            { t: "FOMO", d: "Fear Of Missing Out.", e: "Buying a stock at its peak because you're afraid you'll miss the rally." },
+            { t: "Greeks", d: "Mathematical values describing option price sensitivity.", e: "Delta tells you how much the option moves per $1 stock move." },
+            { t: "Hedge", d: "An investment to reduce the risk of adverse price movements.", e: "Buying Puts to protect a long stock position." },
+            { t: "Implied Volatility", d: "Market expectation of future price movement.", e: "IV usually spikes before earnings reports." },
+            { t: "Limit Order", d: "An order to buy/sell at a specific price or better.", e: "Buying at $10.00 ONLY, not a penny more." },
+            { t: "Margin Call", d: "Broker demand for more funds when account value drops.", e: "If your loss exceeds your buffer, you get a call." },
+            { t: "Pattern Day Trader (PDT)", d: "FINRA rule requiring $25k for frequent trading.", e: "Executing 4+ day trades in 5 rolling business days." },
+            { t: "Scalping", d: "Profit-taking on very small price changes.", e: "Holding a trade for only 30 seconds." },
+            { t: "Stop-Loss", d: "Automatic order to sell if price hits a certain level.", e: "Selling automatically if your stock drops 5%." }
+        ];
+
+        function renderGlossary(filter = "") {
+            const container = document.getElementById('glossaryGrid');
+            container.innerHTML = "";
+            glossaryTerms.filter(item => item.t.toLowerCase().includes(filter.toLowerCase())).forEach(item => {
+                const card = document.createElement('div');
+                card.className = "p-4 bg-slate-800 rounded-xl cursor-pointer hover:bg-slate-700 transition border border-white/5";
+                card.innerHTML = `<h4 class="font-bold text-green-400 mb-1">${item.t}</h4><p class="text-xs text-gray-400 line-clamp-1">${item.d}</p>`;
+                card.onclick = () => alert(`${item.t}:\n\n${item.d}\n\nExample: ${item.e}`);
+                container.appendChild(card);
+            });
+        }
+        document.getElementById('glossarySearch').oninput = (e) => renderGlossary(e.target.value);
+        renderGlossary();
+
+        // --- Course Modules ---
+        const modules = [
+            { id: 1, title: "Market Basics", desc: "Understanding how exchanges work.", content: "<h3>The Foundations</h3><p>Markets are where buyers and sellers meet. In 2026, most execution happens on electronic exchanges like the NYSE and NASDAQ. Stocks represent ownership in a company.</p><div class='mt-4 p-4 bg-slate-800 rounded-lg'><strong>Key Concept:</strong> Liquidity is how easily you can enter/exit a trade without moving the price.</div>" },
+            { id: 2, title: "Technical Analysis", desc: "Reading the charts.", content: "<h3>Charting Trends</h3><p>Technical analysis is the study of price action and volume. We look for patterns like Head & Shoulders or Support/Resistance levels.</p><div class='mt-4 p-4 bg-slate-800 rounded-lg'><strong>Interactive Tip:</strong> Click a candle to see the OHLC data!</div>" },
+            { id: 3, title: "Fundamental Analysis", desc: "Evaluating company value.", content: "<h3>Beyond the Charts</h3><p>Fundamentals look at Earnings, P/E Ratios, and Macroeconomic data like Interest Rates. For day traders, earnings 'surprises' create the best volatility.</p>" },
+            { id: 4, title: "Risk Management", desc: "Protecting your capital.", content: "<h3>The 1% Rule</h3><p>If you have $10,000, never lose more than $100 on one trade. This ensures you can survive a losing streak, which happens to every pro.</p>" },
+            { id: 5, title: "Psychology", desc: "The mind of a trader.", content: "<h3>The Discipline</h3><p>Trading is 20% strategy and 80% psychology. Revenge trading and greed are the biggest account killers. Stick to your plan.</p>" }
+        ];
+
+        const courseContainer = document.getElementById('course-container');
+        modules.forEach(m => {
+            const card = document.createElement('div');
+            card.className = "module-card glass p-6 rounded-2xl cursor-pointer";
+            card.innerHTML = `<div class="text-xs text-green-400 font-bold mb-2">MODULE ${m.id}</div><h3 class="text-xl font-bold mb-2">${m.title}</h3><p class="text-sm text-gray-400 mb-4">${m.desc}</p><button class="text-xs font-bold uppercase tracking-widest text-blue-400">View Content →</button>`;
+            card.onclick = () => showModule(m);
+            courseContainer.appendChild(card);
+        });
+
+        function showModule(m) {
+            document.getElementById('course-container').classList.add('hidden');
+            const viewer = document.getElementById('module-viewer');
+            viewer.classList.remove('hidden');
+            document.getElementById('module-content').innerHTML = `
+                <div class="mb-6">
+                    <span class="text-green-400 font-bold">Module ${m.id}</span>
+                    <h2 class="text-3xl font-bold">${m.title}</h2>
+                </div>
+                <div class="prose prose-invert max-w-none text-gray-300">
+                    ${m.content}
+                </div>
+                <button onclick="closeModule()" class="mt-8 px-6 py-3 accent-gradient rounded-lg font-bold">Back to Course</button>
+            `;
+            window.location.hash = "course";
+        }
+
+        function closeModule() {
+            document.getElementById('module-viewer').classList.add('hidden');
+            document.getElementById('course-container').classList.remove('hidden');
+        }
+
+        // --- Quiz Logic ---
+        const quizData = [
+            { q: "What does the 1% Rule in trading refer to?", a: ["Only trade 1 stock", "Never risk more than 1% of total capital per trade", "Make 1% profit every hour"], c: 1, e: "The 1% rule protects your portfolio from a single catastrophic loss." },
+            { q: "What is 'Theta' in options trading?", a: ["Price sensitivity", "Volatility", "Time decay"], c: 2, e: "Theta represents the rate of decline in the value of an option over time." },
+            { q: "A 'Call' option gives you the right to...", a: ["Sell a stock", "Buy a stock", "Short a stock"], c: 1, e: "Calls are for bullish traders wanting the right to buy." },
+            { q: "What is High-Frequency Trading (HFT)?", a: ["Trading with high emotions", "AI/Algos executing trades in milliseconds", "Trading high-priced stocks"], c: 1, e: "HFT uses advanced computers to execute thousands of orders at lightning speeds." },
+            { q: "Which degree is most valued for Quantitative Trading?", a: ["Marketing", "Applied Mathematics", "History"], c: 1, e: "Quant trading is math-heavy and requires deep statistical knowledge." },
+            { q: "What is a 'Stop-Loss'?", a: ["A way to stop trading for the day", "An order to sell when a certain price is hit to limit loss", "A broker fee"], c: 1, e: "Stop-losses are vital for protecting your downside." },
+            { q: "A 'Bear' market means prices are...", a: ["Rising", "Falling", "Flat"], c: 1, e: "Bears push prices down." },
+            { q: "What is the 'Spread'?", a: ["The difference between Bid and Ask", "The list of stocks you own", "Your total profit"], c: 0, e: "The spread is the transaction cost paid to the market." },
+            { q: "In 2026, AI is primarily used for:", a: ["Replacing human emotions", "Sentiment and data analysis", "Both A and B"], c: 2, e: "AI handles massive data processing and emotionless execution." },
+            { q: "What is Margin?", a: ["Profit per trade", "Borrowed money from a broker", "Total account balance"], c: 1, e: "Margin allows you to trade with more money than you actually have." },
+            { q: "An 'Iron Condor' is used when you expect...", a: ["A huge rally", "A huge crash", "The stock to stay sideways"], c: 2, e: "Iron Condors profit from low volatility." },
+            { q: "PDT rule requires how much equity?", a: ["$5,000", "$25,000", "$100,000"], c: 1, e: "FINRA requires $25,000 for accounts flagged as Pattern Day Traders." },
+            { q: "Which Greek measures volatility sensitivity?", a: ["Vega", "Delta", "Gamma"], c: 0, e: "Vega tracks the impact of implied volatility changes." },
+            { q: "A 'Limit Order' guarantees...", a: ["Price, but not execution", "Execution, but not price", "Both"], c: 0, e: "A limit order only fills at your price or better, but might not fill at all." },
+            { q: "What is Scalping?", a: ["Holding for months", "Holding for seconds/minutes for small gains", "Never selling"], c: 1, e: "Scalpers take many small bites out of the market." }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-content').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = quizData[currentQ];
+            document.getElementById('quiz-progress-text').innerText = `Question ${currentQ + 1} of ${quizData.length}`;
+            document.getElementById('quiz-bar').style.width = `${((currentQ) / quizData.length) * 100}%`;
+            document.getElementById('quiz-question').innerText = q.q;
+            const options = document.getElementById('quiz-options');
+            options.innerHTML = "";
+            q.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "p-4 text-left bg-slate-800 border border-white/10 rounded-xl hover:border-blue-400 transition";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(i);
+                options.appendChild(btn);
+            });
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('quiz-feedback').classList.add('hidden');
+        }
+
+        function checkAnswer(idx) {
+            const q = quizData[currentQ];
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden');
+            if(idx === q.c) {
+                score++;
+                feedback.className = "p-4 rounded-xl mb-6 text-sm bg-green-500/10 text-green-400 border border-green-500/20";
+                feedback.innerHTML = `<strong>Correct!</strong> ${q.e}`;
+            } else {
+                feedback.className = "p-4 rounded-xl mb-6 text-sm bg-red-500/10 text-red-400 border border-red-500/20";
+                feedback.innerHTML = `<strong>Incorrect.</strong> ${q.e}`;
+            }
+            document.getElementById('next-btn').classList.remove('hidden');
+            // Disable option buttons
+            const btns = document.querySelectorAll('#quiz-options button');
+            btns.forEach(b => b.disabled = true);
+        }
+
+        document.getElementById('next-btn').onclick = () => {
+            currentQ++;
+            if(currentQ < quizData.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        };
+
+        function showResult() {
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            const percent = Math.round((score / quizData.length) * 100);
+            document.getElementById('score-circle').innerText = `${percent}%`;
+            document.getElementById('score-msg').innerText = percent > 70 ? "Excellent! You have a solid grasp of the 2026 trading landscape." : "Keep studying. Trading is complex and requires deep understanding.";
+        }
+    </script>
+</body>
+</html>
